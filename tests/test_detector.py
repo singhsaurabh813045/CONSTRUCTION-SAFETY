@@ -52,14 +52,14 @@ class TestSafetyDetector:
     
     def test_mock_detection(self):
         """Test detection with mock model (no actual model loaded)."""
-        detector = SafetyDetector(conf_threshold=0.5)
+        detector = SafetyDetector(model_path=None, conf_threshold=0.5)
         frame = np.zeros((720, 1280, 3), dtype=np.uint8)
         detections = detector.detect(frame)
         assert len(detections) > 0  # Mock detections should be generated
         assert any(d.class_name == "person" for d in detections)
     
     def test_ppe_compliance_check(self):
-        detector = SafetyDetector(conf_threshold=0.5)
+        detector = SafetyDetector(model_path=None, conf_threshold=0.5)
         frame = np.zeros((720, 1280, 3), dtype=np.uint8)
         detections = detector.detect(frame)
         persons = detector.check_ppe_compliance(detections)

@@ -21,14 +21,24 @@ build/
 *.spec
 __pycache__/
 *.pyc
-data/models/*.pt
-data/models/*.weights
-data/models/*.onnx
 *.log
 .env
 .mypy_cache/
 .pytest_cache/
-data/sample_videos/
+# Model weights (large binary files)
+data/models/*.pt
+data/models/*.weights
+data/models/*.onnx
+# Generated output (except sample data)
+output/*.mp4
+output/*.db
+output/logs/
+!output/.gitkeep
+# Large sample videos
+data/sample_videos/*.mp4
 !data/sample_videos/.gitkeep
+# Screenshots
 screenshots/*.png
 !screenshots/.gitkeep
+# macOS
+.DS_Store

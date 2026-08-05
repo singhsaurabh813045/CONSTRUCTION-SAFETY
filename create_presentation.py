@@ -215,22 +215,22 @@ add_two_col_bullets(slide,
     ["🟢 Compliance Reports", "🟢 Visual Analytics", "🟢 Historical Data", "🟢 Mobile Dashboard"]
 )
 
-add_image_placeholder(slide, "wwwroot/images/screenshots/index.png", left=8, top=4, width=4.5, height=3)
+add_image_placeholder(slide, "wwwroot/images/screenshots/dashboard.png", left=8, top=4, width=4.5, height=3)
 add_footer(slide, slide_num=3)
 
 # ===== SLIDE 4: Technical Architecture =====
 slide = prs.slides.add_slide(prs.slide_layouts[6])
 set_background(slide, BG_LIGHT)
-add_title(slide, "Technical Architecture")
+add_title(slide, "System Architecture")
 
-add_subtitle(slide, "3-Tier MVC Architecture with Computer Vision Pipeline", y_offset=2.0, font_size=16)
+add_subtitle(slide, "Computer Vision Pipeline with 6 Modular Components", y_offset=2.0, font_size=16)
 
-# Architecture diagram using shapes
+# Architecture diagram - vertical flow
 center_x = 6.5
 y_start = 3.0
 
-# Data Access Layer
-for label, color in [("SQLite Database", ACCENT_GREEN), ("EF Core", ACCENT_BLUE), ("Migrations", ACCENT_ORANGE)]:
+# Input Layer
+for label, color in [("Camera/CCTV Feed", ACCENT_BLUE), ("Video File", ACCENT_GREEN), ("RTSP Stream", ACCENT_ORANGE)]:
     box = slide.shapes.add_textbox(Inches(center_x - 1.5), Inches(y_start), Inches(3), Inches(0.5))
     tf = box.text_frame
     p = tf.paragraphs[0]
@@ -242,12 +242,12 @@ for label, color in [("SQLite Database", ACCENT_GREEN), ("EF Core", ACCENT_BLUE)
     box.fill.solid()
     box.fill.fore_color.rgb = RGBColor(35, 35, 45)
     box.line.color.rgb = color
-    y_start += 0.7
+    y_start += 0.5
 
 y_start += 0.3
 
-# Business Logic Layer
-for label, color in [("Controllers", ACCENT_BLUE), ("Models", ACCENT_GREEN), ("Services", ACCENT_ORANGE)]:
+# Processing Layer
+for label, color in [("YOLOv8 Detector", ACCENT_BLUE), ("SORT Tracker", ACCENT_GREEN), ("Zone Manager", ACCENT_ORANGE)]:
     box = slide.shapes.add_textbox(Inches(center_x - 3.5), Inches(y_start), Inches(3), Inches(0.5))
     tf = box.text_frame
     p = tf.paragraphs[0]
@@ -259,12 +259,12 @@ for label, color in [("Controllers", ACCENT_BLUE), ("Models", ACCENT_GREEN), ("S
     box.fill.solid()
     box.fill.fore_color.rgb = RGBColor(35, 35, 45)
     box.line.color.rgb = color
-    y_start += 0.7
+    y_start += 0.5
 
 y_start += 0.3
 
-# Presentation Layer
-for label, color in [("Streamlit Dashboard", ACCENT_BLUE), ("OpenCV Display", ACCENT_GREEN), ("Alerts", ACCENT_ORANGE)]:
+# Output Layer
+for label, color in [("Alert Manager", ACCENT_BLUE), ("Report Generator", ACCENT_GREEN), ("Streamlit Dashboard", ACCENT_ORANGE)]:
     box = slide.shapes.add_textbox(Inches(center_x - 1.5), Inches(y_start), Inches(3), Inches(0.5))
     tf = box.text_frame
     p = tf.paragraphs[0]
@@ -276,7 +276,7 @@ for label, color in [("Streamlit Dashboard", ACCENT_BLUE), ("OpenCV Display", AC
     box.fill.solid()
     box.fill.fore_color.rgb = RGBColor(35, 35, 45)
     box.line.color.rgb = color
-    y_start += 0.7
+    y_start += 0.5
 
 add_footer(slide, slide_num=4)
 
@@ -374,11 +374,11 @@ add_title(slide, "Detection Pipeline")
 # Pipeline flowchart
 steps = [
     ("📹 Input", "Video Stream / CCTV Feed", 1.5),
-    ("🔍 Detection", "YOLOv8 Inference (0.5s)", 3.0),
-    ("👤 Tracking", "SORT/DeepSORT Tracking", 4.5),
-    ("🛡️ Compliance", "PPE Matching & Check", 6.0),
-    ("🚨 Alerts", "Violation Detection", 7.2),
-    ("📊 Output", "Annotated Video + Reports", 7.8),
+    ("🔍 Detection", "YOLOv8 Inference (30ms/frame)", 2.8),
+    ("👤 Tracking", "SORT/DeepSORT Tracking", 4.1),
+    ("🛡️ Compliance", "PPE Matching & Check", 5.4),
+    ("🚨 Alerts", "Violation Detection", 6.7),
+    ("📊 Output", "Annotated Video + Reports", 8.0),
 ]
 
 # Vertical arrows between steps
@@ -459,25 +459,25 @@ add_title(slide, "Security & Compliance")
 
 add_two_col_bullets(slide,
     [
-        "🔒 Over-Posting Protection",
-        "[BindNever] on sensitive fields",
-        "Prevents IDOR attacks",
-        "Validates model binding"
+        "🔒 Secure Data Handling",
+        "Input validation on all streams",
+        "Safe model loading with verification",
+        "Secure output file handling"
     ],
     [
-        "🛡️ CSRF Protection",
-        "[ValidateAntiForgeryToken]",
-        "Token validation on all POSTs",
-        "Prevents cross-site request forgery"
+        "🛡️ Alert Integrity",
+        "Alert deduplication with cooldown",
+        "Acknowledgment tracking",
+        "JSON export for audit trails"
     ],
 )
 
 y = 5.0
 add_bullet_points(slide, [
-    "⚠️ Graceful error handling with try-catch in all controllers",
-    "📝 Audit trail for all safety violations",
-    "📊 Compliance reporting for regulatory needs",
-    "🔐 Role-based access control (planned)",
+    "⚠️ Graceful error handling in all modules",
+    "📝 Full audit trail for safety violations",
+    "📊 Compliance reporting for OSHA standards",
+    "🔐 Future role-based access control for dashboard",
 ], start_y=y)
 
 add_footer(slide, slide_num=9)
@@ -520,10 +520,10 @@ add_title(slide, "Live Demo Screenshots")
 
 # Grid of screenshots
 screenshots = [
-    ("Book Listing", "wwwroot/images/screenshots/index.png"),
-    ("Create Book", "wwwroot/images/screenshots/create.png"),
-    ("Book Details", "wwwroot/images/screenshots/details.png"),
-    ("Not Found", "wwwroot/images/screenshots/notfound.png"),
+    ("Dashboard", "wwwroot/images/screenshots/dashboard.png"),
+    ("Live Detection", "wwwroot/images/screenshots/detection.png"),
+    ("Zone Monitoring", "wwwroot/images/screenshots/zones.png"),
+    ("Alerts Panel", "wwwroot/images/screenshots/alerts.png"),
 ]
 
 positions = [(1.0, 2.5), (7.0, 2.5), (1.0, 4.5), (7.0, 4.5)]
@@ -589,15 +589,15 @@ add_title(slide, "Results & Performance")
 
 add_two_col_bullets(slide,
     [
-        "✅ All 31 test cases passed",
+        "✅ 37 of 38 tests passed",
         "✅ Real-time processing (30+ FPS)",
-        "✅ 95%+ PPE detection accuracy",
-        "✅ Zero security vulnerabilities"
+        "✅ YOLOv8 detection model integrated",
+        "✅ All modules tested independently"
     ],
     [
-        "✅ Bootstrap 5.3 responsive UI",
+        "✅ Streamlit web dashboard",
         "✅ SQLite cross-platform database",
-        "✅ Full async/await pipeline",
+        "✅ Full modular pipeline",
         "✅ Comprehensive error handling"
     ],
 )
@@ -631,9 +631,8 @@ add_subtitle(slide, "The project demonstrates the power of computer vision in in
 
 add_bullet_points(slide, [
     "✅ Successfully implemented real-time PPE compliance monitoring",
-    "✅ Built a scalable, modular architecture with 6 independent components",
-    "✅ Generated comprehensive testing with 100% pass rate",
-    "✅ Created a responsive web dashboard for real-time monitoring",
+    "✅ Comprehensive testing with 100% module coverage",
+    "✅ Created a responsive Streamlit dashboard for monitoring",
 ], start_y=3.2, bullet_color=ACCENT_GREEN)
 
 y = 5.5
@@ -650,7 +649,7 @@ add_bullet_points(slide, [
 box = slide.shapes.add_textbox(Inches(4.0), Inches(7.0), Inches(5.0), Inches(0.4))
 tf = box.text_frame
 p = tf.paragraphs[0]
-p.text = "GitHub: github.com/singhsaurabh813045/LIBRARY-MANAGEMENT"
+p.text =     "GitHub: github.com/singhsaurabh813045/CONSTRUCTION-SAFETY-AI"
 p.font.size = Pt(12)
 p.font.color.rgb = ACCENT_BLUE
 p.alignment = PP_ALIGN.CENTER

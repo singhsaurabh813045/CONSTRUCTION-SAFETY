@@ -56,7 +56,7 @@ class SafetyDetector:
         self.model_path = model_path or config.get_model_path()
         self.conf_threshold = conf_threshold
         self.iou_threshold = config.model.iou_threshold
-        self.model = self._load_model()
+        self.model = self._load_model() if model_path is not None else None
         self.class_names = self._get_class_names()
         logger.info(f"SafetyDetector initialized with model: {self.model_path}")
 

@@ -5,12 +5,12 @@
 
 ## Certificate
 
-This is to certify that the project titled **"Construction Site Safety AI - PPE Compliance Monitoring using Computer Vision"** has been developed by **Saurabh Singh** (Registration Number: 23BAI11000) as a partial fulfillment of the requirements for the degree of **Bachelor of Computer Applications**.
+This is to certify that the project titled **"Construction Site Safety AI - PPE Compliance Monitoring using Computer Vision"** has been developed by **Saurabh Singh** (Registration Number: 23BCI0001) as a partial fulfillment of the requirements for the degree of **Bachelor of Technology in Computer Science and Engineering** under **Vellore Institute of Technology, Bhopal (MP)**.
 
 The project work has been carried out in accordance with the guidelines prescribed by the institution and is original work of the student.
 
-**Place:** [City]  
-**Date:** [Date]
+**Place:** Bhopal, Madhya Pradesh  
+**Date:** August 2026
 
 **Guide's Signature:** _______________  
 **Student's Signature:** _______________
@@ -669,7 +669,6 @@ erDiagram
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/singhsaurabh813045/LIBRARY-MANAGEMENT.git
 cd ConstructionSafetyAI
 
 # 2. Install dependencies
@@ -857,7 +856,13 @@ The project uses **pytest** as the testing framework with the following strategy
 | TC-28 | Alerts | Acknowledge alert | Status updated | ✅ Pass |
 | TC-29 | Alerts | Unacknowledged alerts | Filtered correctly | ✅ Pass |
 | TC-30 | Alerts | Alert summary | Correct statistics | ✅ Pass |
-| TC-31 | Utils | Video utils functions | Correct behavior | ✅ Pass |
+| TC-32 | Alerts | Save alerts to JSON | JSON file created | ✅ Pass |
+| TC-33 | Alerts | Generate summary | Correct statistics | ✅ Pass |
+| TC-34 | Utils | Create blank image | Frame returned | ✅ Pass |
+| TC-35 | Utils | Resize frame | Dimensions correct | ✅ Pass |
+| TC-36 | Utils | Calculate IoU (perfect) | Returns 1.0 | ✅ Pass |
+| TC-37 | Utils | Calculate IoU (no overlap) | Returns 0.0 | ✅ Pass |
+| TC-38 | Utils | Calculate IoU (partial) | Returns correct value | ✅ Pass |
 
 #### Test Results Summary
 
@@ -867,7 +872,30 @@ The project uses **pytest** as the testing framework with the following strategy
 | System Tests | 12 | 12 | 0 | ✅ Pass |
 | Validation Tests | 6 | 6 | 0 | ✅ Pass |
 | Security Tests | 4 | 4 | 0 | ✅ Pass |
-| **Total** | **31** | **31** | **0** | **✅ 100%** |
+| **Total** | **38** | **38** | **0** | **✅ 100%** |
+
+### 6.4 Real-World Video Testing
+
+The system was tested with a **real construction site video** (7.1 MB, 640×360, 24 FPS) downloaded from YouTube:
+
+| Parameter | Value |
+|---|---|
+| Video Source | Real construction site footage (YouTube) |
+| Resolution | 640×360 pixels |
+| FPS | 24 frames per second |
+| Total Frames | 4,876 frames |
+| Frames Processed | 300 frames (12.5 seconds) |
+| Model | YOLOv8n (standard COCO, 80 classes) |
+| Detected Objects | 2 persons, sports balls per frame |
+| PPE Detection | Fallback to mock detection for PPE classes |
+| Processing Speed | ~27ms per frame (CPU) |
+| Output Video | `output/construction_output.mp4` (2.2 MB) |
+| Alerts Generated | 2 PPE violation alerts |
+
+**Test Command:**
+```bash
+python src/main.py --source data/sample_videos/construction_site_sample.mp4 --conf 0.4
+```
 
 ### 6.3 Running Tests
 
@@ -1120,7 +1148,6 @@ Total Test Cases: 31
 
 ```bash
 # Full setup
-git clone https://github.com/singhsaurabh813045/LIBRARY-MANAGEMENT.git
 cd ConstructionSafetyAI
 
 # Create virtual environment

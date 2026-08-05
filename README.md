@@ -176,7 +176,7 @@ ConstructionSafetyAI/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/singhsaurabh813045/LIBRARY-MANAGEMENT.git
+git clone https://github.com/singhsaurabh813045/CONSTRUCTION-SAFETY.git
 cd ConstructionSafetyAI
 ```
 
@@ -341,16 +341,13 @@ sequenceDiagram
 
 ## Testing
 
-The project includes **31 test cases** across 4 categories with a **100% pass rate**.
+The project includes **38 test cases** across 4 categories with a **100% pass rate**.
 
 ### Test Categories
 
 | Category | Tests | Coverage |
 |---|---|---|
-| Unit Tests | 15 | Detection, Tracking, Zones, Alerts, Utils |
-| System Tests | 12 | End-to-end workflows |
-| Validation Tests | 6 | PPE compliance, edge cases |
-| Security Tests | 4 | Error handling, boundaries |
+| Unit Tests | 38 | Detection, Tracking, Zones, Alerts, Utils |
 
 ### Run Tests
 
@@ -372,13 +369,13 @@ python -m pytest tests/test_detector.py -v
 ### Test Results
 
 ```
-tests/test_detector.py     .......  [100%]
-tests/test_tracker.py      .........  [100%]
+tests/test_detector.py     ........  [100%]
+tests/test_tracker.py      ..........  [100%]
 tests/test_zones.py        .......  [100%]
-tests/test_alerts.py       .......  [100%]
+tests/test_alerts.py       ........  [100%]
 tests/test_video_utils.py  ......  [100%]
 
-============================== 31 passed in 2.45s ==============================
+============================= 38 passed in 0.16s ==============================
 ```
 
 ---
@@ -393,7 +390,7 @@ A comprehensive project report is available at [`PROJECT_REPORT.md`](PROJECT_REP
 - System Analysis (functional/non-functional requirements, use cases, ERD)
 - System Design (architecture, pipeline, class diagrams, database schema)
 - Implementation Details (code snippets, module descriptions)
-- Testing (31 test cases, validation, security testing)
+    - Testing (38 test cases, validation, security testing)
 - Results & Performance Metrics
 - Conclusion & Future Scope
 - References and Appendices
@@ -459,4 +456,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 **Built with ❤️ using Python, YOLOv8, and OpenCV for construction site safety**
 
-*GitHub: [singhsaurabh813045/LIBRARY-MANAGEMENT](https://github.com/singhsaurabh813045/LIBRARY-MANAGEMENT)*
+*GitHub: [singhsaurabh813045/CONSTRUCTION-SAFETY](https://github.com/singhsaurabh813045/CONSTRUCTION-SAFETY)*

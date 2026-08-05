@@ -39,7 +39,8 @@ class SimpleTracker:
         if len(self.tracks) == 0:
             track_ids = []
             for det in detections:
-                track_id = self._create_track(det)
+                det_bbox = det.bbox if hasattr(det, 'bbox') else det
+                track_id = self._create_track(det_bbox)
                 track_ids.append(track_id)
             return track_ids
         
@@ -49,13 +50,14 @@ class SimpleTracker:
         # Greedy matching
         matched_tracks = {}
         unmatched_detections = list(range(len(detections)))
-        unmatched_tracks = list(self.tracks.keys())
+        track_id_list = list(self.tracks.keys())
+        unmatched_tracks = list(track_id_list)
         
         # Sort by IoU (highest first)
         matches = []
         for det_idx in range(len(detections)):
-            for track_id in list(unmatched_tracks):
-                iou = iou_matrix[det_idx][track_id]
+            for track_idx, track_id in enumerate(track_id_list):
+                iou = iou_matrix[det_idx][track_idx]
                 if iou > self.iou_threshold:
                     matches.append((iou, det_idx, track_id))
         
@@ -68,7 +70,7 @@ class SimpleTracker:
             unmatched_detections.remove(det_idx)
             unmatched_tracks.remove(track_id)
             # Update track
-            self.tracks[track_id]["bbox"] = detections[det_idx]
+            self.tracks[track_id]["bbox"] = detections[det_idx].bbox if hasattr(detections[det_idx], 'bbox') else detections[det_idx]
             self.tracks[track_id]["lost_frames"] = 0
         
         # Assign new IDs to unmatched detections
@@ -77,7 +79,9 @@ class SimpleTracker:
             if det_idx in matched_tracks:
                 track_ids.append(matched_tracks[det_idx])
             else:
-                track_id = self._create_track(detections[det_idx])
+                track_id = self._create_track(
+                    detections[det_idx].bbox if hasattr(detections[det_idx], 'bbox') else detections[det_idx]
+                )
                 track_ids.append(track_id)
         
         # Update lost frames for unmatched tracks
@@ -108,13 +112,14 @@ class SimpleTracker:
         for tid in to_remove:
             del self.tracks[tid]
     
-    def _compute_iou_matrix(self, detections: List[Tuple]) -> np.ndarray:
+    def _compute_iou_matrix(self, detections: List) -> np.ndarray:
         """Compute IoU matrix between detections and tracks."""
         matrix = np.zeros((len(detections), len(self.tracks)))
         
         for i, det in enumerate(detections):
+            det_bbox = det.bbox if hasattr(det, 'bbox') else det
             for j, (track_id, track_data) in enumerate(self.tracks.items()):
-                matrix[i][j] = self._compute_iou(det, track_data["bbox"])
+                matrix[i][j] = self._compute_iou(det_bbox, track_data["bbox"])
         
         return matrix
     
